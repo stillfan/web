@@ -173,72 +173,15 @@ setInterval(initSolarTerm, 30 * 60 * 1000);
         dateEl.textContent = `${month}月${day}日 ${weekday}`;
     }
 
-    // ========================================
-    // 天气功能 - 使用 Open-Meteo 免费API
+     // ========================================
+    // 天气功能 - 使用 Open-Meteo 免费API（固定兰州市）
     // ========================================
     const WeatherService = {
-        // 城市坐标数据（中国主要城市）
-        cityCoords: {
-            '北京': { lat: 39.9042, lon: 116.4074 },
-            '上海': { lat: 31.2304, lon: 121.4737 },
-            '广州': { lat: 23.1291, lon: 113.2644 },
-            '深圳': { lat: 22.5431, lon: 114.0579 },
-            '杭州': { lat: 30.2741, lon: 120.1551 },
-            '南京': { lat: 32.0603, lon: 118.7969 },
-            '成都': { lat: 30.5728, lon: 104.0668 },
-            '武汉': { lat: 30.5928, lon: 114.3055 },
-            '西安': { lat: 34.3416, lon: 108.9398 },
-            '重庆': { lat: 29.5630, lon: 106.5516 },
-            '天津': { lat: 39.0842, lon: 117.2009 },
-            '苏州': { lat: 31.2989, lon: 120.5853 },
-            '郑州': { lat: 34.7466, lon: 113.6253 },
-            '长沙': { lat: 28.2280, lon: 112.9388 },
-            '沈阳': { lat: 41.8057, lon: 123.4315 },
-            '青岛': { lat: 36.0671, lon: 120.3826 },
-            '宁波': { lat: 29.8683, lon: 121.5440 },
-            '东莞': { lat: 23.0489, lon: 113.7447 },
-            '佛山': { lat: 23.0218, lon: 113.1219 },
-            '合肥': { lat: 31.8206, lon: 117.2272 },
-            '厦门': { lat: 24.4798, lon: 118.0894 },
-            '福州': { lat: 26.0745, lon: 119.2965 },
-            '哈尔滨': { lat: 45.8038, lon: 126.5350 },
-            '济南': { lat: 36.6512, lon: 117.1201 },
-            '长春': { lat: 43.8171, lon: 125.3235 },
-            '昆明': { lat: 25.0389, lon: 102.7183 },
-            '大连': { lat: 38.9140, lon: 121.6147 },
-            '石家庄': { lat: 38.0428, lon: 114.5149 },
-            '太原': { lat: 37.8706, lon: 112.5489 },
-            '兰州': { lat: 36.0611, lon: 103.8343 },
-            '南昌': { lat: 28.6820, lon: 115.8579 },
-            '贵阳': { lat: 26.6470, lon: 106.6302 },
-            '南宁': { lat: 22.8170, lon: 108.3665 },
-            '海口': { lat: 20.0440, lon: 110.1999 },
-            '乌鲁木齐': { lat: 43.8256, lon: 87.6168 },
-            '拉萨': { lat: 29.6500, lon: 91.1000 },
-            '银川': { lat: 38.4872, lon: 106.2309 },
-            '西宁': { lat: 36.6171, lon: 101.7782 },
-            '呼和浩特': { lat: 40.8414, lon: 111.7519 },
-  '南宁市': { "lat": 22.8170, "lon": 108.3665 },
-  '柳州市': { "lat": 24.3257, "lon": 109.4155 },
-  '桂林市': { "lat": 25.2736, "lon": 110.2900 },
-  '北海市': { "lat": 21.4813, "lon": 109.1202 },
-  '防城港市': { "lat": 21.6867, "lon": 108.3547 },
-  '钦州市': { "lat": 21.9809, "lon": 108.6541 },
- '嘉峪关市': { "lat": 39.7731, "lon": 98.2892 },
-  '金昌市': { "lat": 38.5201, "lon": 102.1876 },
-  '白银市': { "lat": 36.5447, "lon": 104.1377 },
-  '天水市': { "lat": 34.5809, "lon": 105.7249 },
-  '武威市': { "lat": 37.9283, "lon": 102.6380 },
-  '张掖市': { "lat": 38.9259, "lon": 100.4498 },
-  '平凉市': { "lat": 35.5431, "lon": 106.6652 },
-  '酒泉市': { "lat": 39.7324, "lon": 98.4943 },
-  '庆阳市': { "lat": 35.7091, "lon": 107.6436 },
-  '定西市': { "lat": 35.5811, "lon": 104.6263 },
-  '陇南市': { "lat": 33.401, "lon": 104.9214 },
-  '临夏回族自治州': { "lat": 35.601, "lon": 103.2105 },
-  '甘南藏族自治州': { "lat": 34.9834, "lon": 102.911 }
-        },
-        
+        // 兰州市坐标
+        lat: 36.0611,
+        lon: 103.8343,
+        city: '兰州',
+
         // 天气代码映射到中文描述
         weatherCodeMap: {
             0: '晴',
@@ -270,7 +213,7 @@ setInterval(initSolarTerm, 30 * 60 * 1000);
             96: '雷阵雨伴冰雹',
             99: '雷阵雨伴冰雹'
         },
-        
+
         // 天气图标映射
         iconMap: {
             '晴': 'sun',
@@ -295,7 +238,6 @@ setInterval(initSolarTerm, 30 * 60 * 1000);
         },
 
         getIcon: function(weather) {
-            if (!weather) return 'cloud-sun';
             return this.iconMap[weather] || 'cloud-sun';
         },
 
@@ -303,96 +245,41 @@ setInterval(initSolarTerm, 30 * 60 * 1000);
             return this.weatherCodeMap[code] || '多云';
         },
 
-        // 获取最近的城市
-        getNearestCity: function(lat, lon) {
-            let nearestCity = '北京';
-            let minDistance = Infinity;
-            
-            for (const [city, coords] of Object.entries(this.cityCoords)) {
-                const distance = Math.sqrt(
-                    Math.pow(coords.lat - lat, 2) + Math.pow(coords.lon - lon, 2)
-                );
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    nearestCity = city;
-                }
-            }
-            
-            return nearestCity;
-        },
-
-        // 获取天气数据 - 使用 Open-Meteo 免费API
+        // 获取天气数据
         getWeather: async function() {
             const tempEl = document.getElementById('weatherTemp');
             const cityEl = document.getElementById('weatherCity');
-            const textEl = document.getElementById('weatherText');
-            const iconEl = document.getElementById('weatherIcon');
-            
+
             if (!tempEl || !cityEl) return;
 
             // 显示加载状态
             tempEl.textContent = '--°C';
-            cityEl.textContent = '定位中...';
-            
+            cityEl.textContent = '加载中...';
+
             try {
-                // 首先尝试获取用户地理位置
-                let lat, lon, cityName;
-                
-                if (navigator.geolocation) {
-                    try {
-                        const position = await new Promise((resolve, reject) => {
-                            navigator.geolocation.getCurrentPosition(resolve, reject, {
-                                timeout: 5000,
-                                enableHighAccuracy: false
-                            });
-                        });
-                        lat = position.coords.latitude;
-                        lon = position.coords.longitude;
-                        cityName = this.getNearestCity(lat, lon);
-                    } catch (geoError) {
-                        console.log('无法获取精确位置，使用默认位置');
-                        // 使用兰州作为默认位置
-                        lat = 36.0611;
-                        lon = 103.8343;
-                        cityName = '兰州';
-                    }
-                } else {
-                    // 浏览器不支持地理定位，使用默认位置
-                    lat = 36.0611;
-                    lon = 103.8343;
-                    cityName = '兰州';
-                }
-                
-                // 使用 Open-Meteo API 获取天气
                 const response = await fetch(
-                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`
+                    `https://api.open-meteo.com/v1/forecast?latitude=${this.lat}&longitude=${this.lon}&current=temperature_2m,weather_code&timezone=auto`
                 );
-                
-                if (!response.ok) {
-                    throw new Error('天气API请求失败');
-                }
-                
+
+                if (!response.ok) throw new Error('天气API请求失败');
+
                 const data = await response.json();
-                
-                if (data.current) {
-                    const weatherCode = data.current.weather_code;
-                    const weatherDesc = this.getWeatherDesc(weatherCode);
-                    
-                    this.updateDisplay({
-                        temperature: Math.round(data.current.temperature_2m),
-                        weather: weatherDesc,
-                        city: cityName
-                    });
-                } else {
-                    throw new Error('天气数据格式错误');
-                }
+
+                if (!data.current) throw new Error('天气数据格式错误');
+
+                const weatherDesc = this.getWeatherDesc(data.current.weather_code);
+
+                this.updateDisplay({
+                    temperature: Math.round(data.current.temperature_2m),
+                    weather: weatherDesc,
+                    city: this.city
+                });
             } catch (error) {
                 console.log('天气获取失败，使用默认数据:', error);
-                // 使用默认数据
                 this.updateDisplay({
                     temperature: ' ',
                     weather: ' ',
-                    city: '兰州'
+                    city: this.city
                 });
             }
         },
@@ -402,11 +289,11 @@ setInterval(initSolarTerm, 30 * 60 * 1000);
             const cityEl = document.getElementById('weatherCity');
             const textEl = document.getElementById('weatherText');
             const iconEl = document.getElementById('weatherIcon');
-            
+
             if (tempEl) tempEl.textContent = data.temperature + '°C';
-            if (cityEl) cityEl.textContent = data.city || '本地';
+            if (cityEl) cityEl.textContent = data.city || '兰州';
             if (textEl) textEl.textContent = data.weather || '多云';
-            
+
             if (iconEl) {
                 const iconClass = this.getIcon(data.weather);
                 iconEl.innerHTML = `<i class="fas fa-${iconClass}"></i>`;
