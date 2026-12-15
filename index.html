@@ -29,8 +29,8 @@
         
         <!-- 顶部搜索栏（滚动时显示） -->
         <div class="header-search">
-            <form action="https://www.baidu.com/s" method="get" target="_blank" class="header-search-box">
-                <input type="text" name="word" class="header-search-input" placeholder="搜索从这里开始... ...">
+            <form action="https://cn.bing.com/search" method="get" target="_blank" class="header-search-box">
+                <input type="text" name="q" class="header-search-input" placeholder="搜索从这里开始... ...">
                 <button type="submit" class="header-search-btn"><i class="fas fa-search"></i></button>
             </form>
         </div>        
@@ -73,13 +73,13 @@
         <!-- 中间：搜索框 -->
         <div class="search-center">
             <div class="search-engines">
-                <button type="button" data-engine="baidu" class="active">百度</button>
-                <button type="button" data-engine="bing">必应</button>
+                <button type="button" data-engine="baidu">百度</button>
+                <button type="button" data-engine="bing" class="active">必应</button>
                 <button type="button" data-engine="google">Google</button>
                 <button type="button" data-engine="sogou">搜狗</button>
             </div>
-            <form action="https://www.baidu.com/s" method="get" target="_blank" class="search-box" id="searchForm">
-                <input type="text" name="word" class="search-input" id="searchInput" placeholder="2026，一切顺利！..." autocomplete="off">
+            <form action="https://cn.bing.com/search" method="get" target="_blank" class="search-box" id="searchForm">
+                <input type="text" name="q" class="search-input" id="searchInput" placeholder="搜索从这里开始... ..." autocomplete="off">
                 <button type="submit" class="search-btn">
                     <i class="fas fa-search"></i>
                     <span>搜索</span>
